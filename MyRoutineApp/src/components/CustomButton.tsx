@@ -1,5 +1,5 @@
 import { TouchableOpacity, Text, StyleSheet } from 'react-native';
-import { COLORS } from '../theme/colors';
+import { COLORS } from '../utils/types/colors';
 
 type Props = {
   title: string;
