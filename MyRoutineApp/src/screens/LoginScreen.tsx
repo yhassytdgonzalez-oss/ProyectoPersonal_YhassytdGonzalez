@@ -3,10 +3,13 @@ import { View, Text, StyleSheet, Image, TouchableOpacity, KeyboardAvoidingView, 
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../utils/types';
+import { translations } from '../utils/translations';
+import { COLORS } from '../utils/types/colors';
 import CustomInput from '../components/CustomInput';
 import CustomButton from '../components/CustomButton';
 
 type NavProp = NativeStackNavigationProp<RootStackParamList>;
+const T = translations.es; // Atajo para no escribir translations.es cada vez
 
 export default function LoginScreen() {
   const navigation = useNavigation<NavProp>();
@@ -35,16 +38,34 @@ export default function LoginScreen() {
     <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <Image source={require('../../assets/icon.png')} style={styles.logo} />
-        <Text style={styles.title}>Bienvenido</Text>
-        <Text style={styles.subtitle}>Inicia sesión para controlar tus gastos</Text>
+        
+        {/* Usamos las traducciones */}
+        <Text style={styles.title}>{T.welcome}</Text>
+        <Text style={styles.subtitle}>{T.loginSubtitle}</Text>
 
-        <CustomInput label="Correo Electrónico" value={email} onChangeText={setEmail} placeholder="ejemplo@correo.com" keyboardType="email-address" error={errors.email} />
-        <CustomInput label="Contraseña" value={password} onChangeText={setPassword} placeholder="********" secureTextEntry={true} error={errors.password} />
+        <CustomInput 
+          label={T.emailLabel} 
+          value={email} 
+          onChangeText={setEmail} 
+          placeholder={T.emailPlaceholder} 
+          keyboardType="email-address" 
+          error={errors.email} 
+        />
+        <CustomInput 
+          label={T.passwordLabel} 
+          value={password} 
+          onChangeText={setPassword} 
+          placeholder="********" 
+          secureTextEntry={true} 
+          error={errors.password} 
+        />
 
-        <CustomButton title="Iniciar Sesión" onPress={handleLogin} />
+        <CustomButton title={T.loginBtn} onPress={handleLogin} />
 
         <TouchableOpacity onPress={() => navigation.navigate('Register')} style={styles.linkContainer}>
-          <Text style={styles.linkText}>¿No tienes cuenta? <Text style={styles.linkBold}>Regístrate</Text></Text>
+          <Text style={styles.linkText}>
+            {T.noAccount} <Text style={styles.linkBold}>{T.registerLink}</Text>
+          </Text>
         </TouchableOpacity>
       </ScrollView>
     </KeyboardAvoidingView>
@@ -52,12 +73,12 @@ export default function LoginScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#fff' },
+  container: { flex: 1, backgroundColor: COLORS.white },
   scrollContent: { flexGrow: 1, justifyContent: 'center', padding: 20 },
   logo: { width: 100, height: 100, alignSelf: 'center', marginBottom: 20 },
-  title: { fontSize: 28, fontWeight: 'bold', textAlign: 'center', color: '#333' },
-  subtitle: { fontSize: 16, textAlign: 'center', color: '#666', marginBottom: 30 },
+  title: { fontSize: 28, fontWeight: 'bold', textAlign: 'center', color: COLORS.textDark },
+  subtitle: { fontSize: 16, textAlign: 'center', color: COLORS.textGray, marginBottom: 30 },
   linkContainer: { marginTop: 20, alignItems: 'center' },
-  linkText: { color: '#666', fontSize: 14 },
-  linkBold: { color: '#007AFF', fontWeight: 'bold' },
+  linkText: { color: COLORS.textGray, fontSize: 14 },
+  linkBold: { color: COLORS.primary, fontWeight: 'bold' },
 });
