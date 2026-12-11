@@ -1,4 +1,4 @@
-export const TRANSLATIONS = {
+export const translations = {
   es: {
     // Generales
     appName: 'Control de Gastos',
