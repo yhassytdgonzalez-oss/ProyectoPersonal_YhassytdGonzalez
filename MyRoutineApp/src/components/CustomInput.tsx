@@ -1,5 +1,5 @@
 import { TextInput, Text, View, StyleSheet, KeyboardTypeOptions } from 'react-native';
-import { COLORS } from '../utils/types/colors';
+import { COLORS } from '../theme/colors';
 
 type Props = {
   label: string;

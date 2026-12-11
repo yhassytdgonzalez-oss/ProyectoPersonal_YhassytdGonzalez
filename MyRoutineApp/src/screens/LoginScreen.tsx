@@ -4,7 +4,8 @@ import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../utils/types';
 import { translations } from '../utils/translations';
-import { COLORS } from '../utils/types/colors';
+import { COLORS } from '../theme/colors';
+import { LAYOUT } from '../theme/layout';
 import CustomInput from '../components/CustomInput';
 import CustomButton from '../components/CustomButton';
 
