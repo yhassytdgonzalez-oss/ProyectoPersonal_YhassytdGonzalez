@@ -1,4 +1,5 @@
 import { TextInput, Text, View, StyleSheet, KeyboardTypeOptions } from 'react-native';
+import { COLORS } from '../utils/types/colors';
 
 type Props = {
   label: string;
@@ -33,8 +34,8 @@ export default function CustomInput({
 
 const styles = StyleSheet.create({
   container: { marginBottom: 15 },
-  label: { fontSize: 14, fontWeight: '600', marginBottom: 5, color: '#333' },
-  input: { borderWidth: 1, borderColor: '#ccc', borderRadius: 8, padding: 12, fontSize: 16, backgroundColor: '#fff' },
-  inputError: { borderColor: '#FF3B30' },
-  errorText: { color: '#FF3B30', fontSize: 12, marginTop: 4 },
+  label: { fontSize: 14, fontWeight: '600', marginBottom: 5, color: COLORS.textDark },
+  input: { borderWidth: 1, borderColor: COLORS.border, borderRadius: 8, padding: 12, fontSize: 16, backgroundColor: COLORS.white },
+  inputError: { borderColor: COLORS.danger },
+  errorText: { color: COLORS.danger, fontSize: 12, marginTop: 4 },
 });

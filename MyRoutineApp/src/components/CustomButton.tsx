@@ -1,4 +1,5 @@
 import { TouchableOpacity, Text, StyleSheet } from 'react-native';
+import { COLORS } from '../utils/types/colors';
 
 type Props = {
   title: string;
@@ -24,9 +25,9 @@ export default function CustomButton({ title, onPress, variant = 'primary' }: Pr
 
 const styles = StyleSheet.create({
   button: { padding: 15, borderRadius: 10, alignItems: 'center', marginVertical: 8 },
-  primaryBg: { backgroundColor: '#007AFF' },
-  secondaryBg: { backgroundColor: 'transparent', borderWidth: 2, borderColor: '#007AFF' },
+  primaryBg: { backgroundColor: COLORS.primary },
+  secondaryBg: { backgroundColor: 'transparent', borderWidth: 2, borderColor: COLORS.primary },
   text: { fontSize: 16, fontWeight: 'bold' },
-  textWhite: { color: '#fff' },
-  textBlue: { color: '#007AFF' },
+  textWhite: { color: COLORS.white },
+  textBlue: { color: COLORS.primary },
 });
