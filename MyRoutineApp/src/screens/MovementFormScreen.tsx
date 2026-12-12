@@ -5,6 +5,7 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList, MovementType } from '../utils/types';
 import CustomInput from '../components/CustomInput';
 import CustomButton from '../components/CustomButton';
+import { COLORS } from '../theme/colors';
 
 type NavProp = NativeStackNavigationProp<RootStackParamList>;
 

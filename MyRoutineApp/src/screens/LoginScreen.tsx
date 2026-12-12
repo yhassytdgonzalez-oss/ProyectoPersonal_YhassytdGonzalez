@@ -13,7 +13,7 @@ type NavProp = NativeStackNavigationProp<RootStackParamList>;
 
 export default function LoginScreen() {
   const navigation = useNavigation<NavProp>();
-  const { login } = useAuth(); // <-- Traemos la función login de Supabase
+  const { login } = useAuth(); 
   
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -33,10 +33,10 @@ export default function LoginScreen() {
 
     try {
       setLoading(true);
-      await login(email, password); // <-- Llamamos a Supabase
+      await login(email, password);
       navigation.navigate('MainTabs');
     } catch (error: any) {
-      Alert.alert('Error de inicio de sesión', error.message || 'Credenciales incorrectas');
+      Alert.alert('Error', error.message || 'Credenciales incorrectas');
     } finally {
       setLoading(false);
     }
@@ -46,8 +46,6 @@ export default function LoginScreen() {
     <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <Image source={require('../../assets/icon.png')} style={styles.logo} />
-        
-        {/* Usamos i18n.t() para traducir */}
         <Text style={styles.title}>{i18n.t('welcome')}</Text>
         <Text style={styles.subtitle}>{i18n.t('loginSubtitle')}</Text>
 

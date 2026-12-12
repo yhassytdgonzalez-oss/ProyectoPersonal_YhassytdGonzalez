@@ -13,4 +13,4 @@ export const COLORS = {
 };
 
 export const lightColors = COLORS;
-export const darkColors = COLORS; 
+export const darkColors = COLORS;

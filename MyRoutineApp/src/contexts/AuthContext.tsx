@@ -1,51 +1,65 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useState, useEffect } from "react";
 import { supabase } from "../lib/supabase";
-
-//1. Tipado del objeto principal del contexto
-type User = {
-  email: string;
-  password: string;
-} | null;
+import { Session } from "@supabase/supabase-js";
 
 type AuthContextType = {
-  user: User | null;
+  user: Session['user'] | null;
+  isLoading: boolean;
   register: (email: string, password: string) => Promise<void>;
   login: (email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
 };
 
-//2. Creacion del contexto
 const AuthContext = createContext<AuthContextType | null>(null);
 
-//3. Creacion del Provider: medio por el cual manejamos el estado global
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
-  const [user, setUser] = useState<User>(null);
+  const [user, setUser] = useState<Session['user'] | null>(null);
+  const [isLoading, setIsLoading] = useState(true); // <-- Nuevo estado de carga inicial
+
+  useEffect(() => {
+    // 1. Buscar la sesión activa al abrir la app
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setUser(session?.user ?? null);
+      setIsLoading(false);
+    });
+
+    // 2. Escuchar cambios en la autenticación (login, logout, token expirado)
+    const { data: authListener } = supabase.auth.onAuthStateChange(
+      (_event, session) => {
+        setUser(session?.user ?? null);
+      }
+    );
+
+    return () => {
+      authListener.subscription.unsubscribe();
+    };
+  }, []);
 
   const register = async (email: string, password: string) => {
     const { data, error } = await supabase.auth.signUp({ email, password });
     if (error) throw error;
-    if (data.user) setUser(data.user as any);
+    if (data.user) setUser(data.user);
   };
 
   const login = async (email: string, password: string) => {
     const { data, error } = await supabase.auth.signInWithPassword({ email, password });
     if (error) throw error;
-    if (data.user) setUser(data.user as any);
+    if (data.user) setUser(data.user);
   };
 
   const logout = async () => {
     const { error } = await supabase.auth.signOut();
     if (error) throw error;
+    setUser(null);
   };
 
   return (
-    <AuthContext.Provider value={{ user, register, login, logout }}>
+    <AuthContext.Provider value={{ user, isLoading, register, login, logout }}>
       {children}
     </AuthContext.Provider>
   );
 };
 
-//4. Creacion de un hook personalizado: exposicion de contexto a los componentes de la aplicacion
 export const useAuth = () => {
   const context = useContext(AuthContext);
   if (!context) throw new Error("useAuth debe usarse dentro de AuthProvider");

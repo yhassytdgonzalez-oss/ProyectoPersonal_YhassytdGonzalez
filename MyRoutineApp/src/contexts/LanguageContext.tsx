@@ -1,5 +1,5 @@
 import { I18n } from "i18n-js";
-import { translations } from "../utils/translations"; // <-- Ruta corregida
+import { translations } from "../utils/translations";
 import { createContext, useContext, useEffect, useState } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { getLocales } from 'expo-localization';
