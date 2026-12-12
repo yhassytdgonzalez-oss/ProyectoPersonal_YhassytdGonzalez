@@ -1,4 +1,5 @@
 import { View, Text, StyleSheet, FlatList } from 'react-native';
+import { COLORS } from '../theme/colors';
 
 const MOCK_DATA = [
   { id: '1', type: 'expense', amount: 15.50, category: 'Comida', date: '2023-11-15' },

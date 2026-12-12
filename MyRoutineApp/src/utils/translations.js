@@ -1,41 +1,32 @@
 export const translations = {
   es: {
-    // Generales
-    appName: 'Control de Gastos',
-    
-    // Login
     welcome: 'Bienvenido',
     loginSubtitle: 'Inicia sesión para controlar tus gastos',
     emailLabel: 'Correo Electrónico',
-    emailPlaceholder: 'ejemplo@correo.com',
     passwordLabel: 'Contraseña',
     loginBtn: 'Iniciar Sesión',
     noAccount: '¿No tienes cuenta?',
     registerLink: 'Regístrate',
-
-    // Registro
     registerTitle: 'Crear Cuenta',
     nameLabel: 'Nombre Completo',
     phoneLabel: 'Teléfono',
     registerBtn: 'Registrarse',
     hasAccount: '¿Ya tienes cuenta?',
-    loginLink: 'Inicia Sesión',
-
-    // Home (Inicio)
-    availableBalance: 'Saldo Disponible',
-    addMovementBtn: '+ Registrar Movimiento',
-
-    // Formulario
-    newMovement: 'Nuevo Movimiento',
-    expense: 'Gasto',
-    income: 'Ingreso',
-    amountLabel: 'Monto ($)',
-    categoryLabel: 'Categoría',
-    saveBtn: 'Guardar',
-    cancelBtn: 'Cancelar',
-
-    // Movimientos
-    historyTitle: 'Historial',
-    noMovements: 'No hay movimientos aún.',
+    loginLink: 'Inicia Sesión'
   },
+  en: {
+    welcome: 'Welcome',
+    loginSubtitle: 'Sign in to track your expenses',
+    emailLabel: 'Email',
+    passwordLabel: 'Password',
+    loginBtn: 'Sign In',
+    noAccount: "Don't have an account?",
+    registerLink: 'Register',
+    registerTitle: 'Create Account',
+    nameLabel: 'Full Name',
+    phoneLabel: 'Phone',
+    registerBtn: 'Sign Up',
+    hasAccount: 'Already have an account?',
+    loginLink: 'Sign In'
+  }
 };
