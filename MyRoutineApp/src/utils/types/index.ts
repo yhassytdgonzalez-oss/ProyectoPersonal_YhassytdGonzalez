@@ -12,6 +12,7 @@ export interface Movement {
 export type TabParamList = {
   Inicio: undefined;
   Movimientos: undefined;
+   Ajustes: undefined;
 };
 
 export type RootStackParamList = {

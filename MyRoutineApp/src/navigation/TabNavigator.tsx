@@ -11,7 +11,7 @@ export default function TabNavigator() {
     <Tab.Navigator screenOptions={{ headerShown: false, tabBarActiveTintColor: '#007AFF' }}>
       <Tab.Screen name="Inicio" component={HomeScreen} />
       <Tab.Screen name="Movimientos" component={MovementsScreen} />
-      <Tab.Screen name={'Ajustes' as keyof TabParamList} component={SettingsScreen} />
+      <Tab.Screen name="Ajustes" component={SettingsScreen} /> {/* <-- Agregamos */}
     </Tab.Navigator>
   );
 }

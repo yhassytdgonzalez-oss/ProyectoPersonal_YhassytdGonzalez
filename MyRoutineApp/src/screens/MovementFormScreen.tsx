@@ -5,12 +5,14 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList, MovementType } from '../utils/types';
 import CustomInput from '../components/CustomInput';
 import CustomButton from '../components/CustomButton';
-import { COLORS } from '../theme/colors';
+import { useTheme } from '../contexts/ThemeContext';
+import { i18n } from '../contexts/LanguageContext';
 
 type NavProp = NativeStackNavigationProp<RootStackParamList>;
 
 export default function MovementFormScreen() {
   const navigation = useNavigation<NavProp>();
+  const { colors } = useTheme();
   const [type, setType] = useState<MovementType>('expense');
   const [amount, setAmount] = useState('');
   const [category, setCategory] = useState('');
@@ -21,40 +23,43 @@ export default function MovementFormScreen() {
       setError('El monto y la categoría son obligatorios');
       return;
     }
-    if (isNaN(Number(amount)) || Number(amount) <= 0) {
-      setError('El monto debe ser mayor a 0');
-      return;
-    }
     navigation.goBack();
   };
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-      <Text style={styles.title}>Nuevo Movimiento</Text>
+    <ScrollView style={[styles.container, { backgroundColor: colors.background }]} contentContainerStyle={styles.content}>
+      <Text style={[styles.title, { color: colors.textDark }]}>{i18n.t('newMovement')}</Text>
+      
       <View style={styles.typeSelector}>
-        <TouchableOpacity style={[styles.typeBtn, type === 'expense' && styles.activeExpense]} onPress={() => setType('expense')}>
-          <Text style={[styles.typeText, type === 'expense' && styles.activeText]}>Gasto</Text>
+        <TouchableOpacity 
+          style={[styles.typeBtn, { backgroundColor: type === 'expense' ? colors.danger : colors.card }]} 
+          onPress={() => setType('expense')}
+        >
+          <Text style={[styles.typeText, { color: type === 'expense' ? colors.white : colors.textDark }]}>{i18n.t('expense')}</Text>
         </TouchableOpacity>
-        <TouchableOpacity style={[styles.typeBtn, type === 'income' && styles.activeIncome]} onPress={() => setType('income')}>
-          <Text style={[styles.typeText, type === 'income' && styles.activeText]}>Ingreso</Text>
+        
+        <TouchableOpacity 
+          style={[styles.typeBtn, { backgroundColor: type === 'income' ? colors.success : colors.card }]} 
+          onPress={() => setType('income')}
+        >
+          <Text style={[styles.typeText, { color: type === 'income' ? colors.white : colors.textDark }]}>{i18n.t('income')}</Text>
         </TouchableOpacity>
       </View>
-      <CustomInput label="Monto (L)" value={amount} onChangeText={setAmount} placeholder="Ej: 150.50" keyboardType="numeric" error={error} />
-      <CustomInput label="Categoría" value={category} onChangeText={setCategory} placeholder="Ej: Comida..." />
-      <CustomButton title="Guardar" onPress={handleSave} />
-      <CustomButton title="Cancelar" variant="secondary" onPress={() => navigation.goBack()} />
+
+      <CustomInput label={i18n.t('amountLabel')} value={amount} onChangeText={setAmount} placeholder="Ej: 150.50" keyboardType="numeric" error={error} />
+      <CustomInput label={i18n.t('categoryLabel')} value={category} onChangeText={setCategory} placeholder="Ej: Comida..." />
+      
+      <CustomButton title={i18n.t('saveBtn')} onPress={handleSave} />
+      <CustomButton title={i18n.t('cancelBtn')} variant="secondary" onPress={() => navigation.goBack()} />
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#fff' },
+  container: { flex: 1 },
   content: { padding: 20 },
   title: { fontSize: 22, fontWeight: 'bold', marginBottom: 20 },
   typeSelector: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 20 },
-  typeBtn: { flex: 1, padding: 12, alignItems: 'center', backgroundColor: '#e0e0e0', marginHorizontal: 5, borderRadius: 10 },
-  activeExpense: { backgroundColor: '#FF3B30' },
-  activeIncome: { backgroundColor: '#34C759' },
-  typeText: { fontWeight: 'bold', color: '#333' },
-  activeText: { color: '#fff' },
+  typeBtn: { flex: 1, padding: 12, alignItems: 'center', marginHorizontal: 5, borderRadius: 10 },
+  typeText: { fontWeight: 'bold' },
 });
