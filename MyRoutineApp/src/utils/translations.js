@@ -1,6 +1,19 @@
 export const translations = {
   es: {
-
+    appName: 'Control de Gastos',
+    welcome: 'Bienvenido',
+    loginSubtitle: 'Inicia sesión para controlar tus gastos',
+    emailLabel: 'Correo Electrónico',
+    passwordLabel: 'Contraseña',
+    loginBtn: 'Iniciar Sesión',
+    noAccount: '¿No tienes cuenta?',
+    registerLink: 'Regístrate',
+    registerTitle: 'Crear Cuenta',
+    nameLabel: 'Nombre Completo',
+    phoneLabel: 'Teléfono',
+    registerBtn: 'Registrarse',
+    hasAccount: '¿Ya tienes cuenta?',
+    loginLink: 'Inicia Sesión',
     availableBalance: 'Saldo Disponible',
     addMovementBtn: '+ Registrar Movimiento',
     historyTitle: 'Historial',
@@ -11,10 +24,27 @@ export const translations = {
     amountLabel: 'Monto ($)',
     categoryLabel: 'Categoría',
     saveBtn: 'Guardar',
-    cancelBtn: 'Cancelar'
+    cancelBtn: 'Cancelar',
+    settingsTitle: 'Ajustes',
+    darkMode: 'Modo Oscuro',
+    languageLabel: 'Idioma',
+    logoutBtn: 'Cerrar Sesión'
   },
   en: {
-    
+    appName: 'Expense Tracker',
+    welcome: 'Welcome',
+    loginSubtitle: 'Sign in to track your expenses',
+    emailLabel: 'Email',
+    passwordLabel: 'Password',
+    loginBtn: 'Sign In',
+    noAccount: "Don't have an account?",
+    registerLink: 'Register',
+    registerTitle: 'Create Account',
+    nameLabel: 'Full Name',
+    phoneLabel: 'Phone',
+    registerBtn: 'Sign Up',
+    hasAccount: 'Already have an account?',
+    loginLink: 'Sign In',
     availableBalance: 'Available Balance',
     addMovementBtn: '+ Add Movement',
     historyTitle: 'History',
@@ -25,6 +55,10 @@ export const translations = {
     amountLabel: 'Amount ($)',
     categoryLabel: 'Category',
     saveBtn: 'Save',
-    cancelBtn: 'Cancel'
+    cancelBtn: 'Cancel',
+    settingsTitle: 'Settings',
+    darkMode: 'Dark Mode',
+    languageLabel: 'Language',
+    logoutBtn: 'Log Out'
   }
 };
