@@ -9,7 +9,6 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [isDark, setIsDark] = useState(false);
 
-  // Cargar el tema guardado al abrir la app
   useEffect(() => {
     const loadTheme = async () => {
       const storedTheme = await AsyncStorage.getItem("theme");

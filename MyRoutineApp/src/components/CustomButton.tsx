@@ -4,7 +4,7 @@ import { useTheme } from '../contexts/ThemeContext';
 type Props = { title: string; onPress: () => void; variant?: 'primary' | 'secondary'; };
 
 export default function CustomButton({ title, onPress, variant = 'primary' }: Props) {
-  const { colors } = useTheme(); 
+  const { colors } = useTheme(); // <-- OBLIGATORIO
   const isPrimary = variant === 'primary';
 
   return (
