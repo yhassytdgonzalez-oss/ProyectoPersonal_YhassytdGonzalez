@@ -7,23 +7,39 @@ import CustomInput from '../components/CustomInput';
 import CustomButton from '../components/CustomButton';
 import { useTheme } from '../contexts/ThemeContext';
 import { i18n } from '../contexts/LanguageContext';
+import { useMovements } from '../contexts/MovementsContext';
 
 type NavProp = NativeStackNavigationProp<RootStackParamList>;
 
 export default function MovementFormScreen() {
   const navigation = useNavigation<NavProp>();
   const { colors } = useTheme();
+  const { addMovement } = useMovements();
   const [type, setType] = useState<MovementType>('expense');
   const [amount, setAmount] = useState('');
   const [category, setCategory] = useState('');
   const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
 
-  const handleSave = () => {
+  const handleSave = async () => {
     if (!amount || !category) {
       setError('El monto y la categoría son obligatorios');
       return;
     }
-    navigation.goBack();
+    if (isNaN(Number(amount)) || Number(amount) <= 0) {
+      setError('El monto debe ser mayor a 0');
+      return;
+    }
+
+    try {
+      setLoading(true);
+      await addMovement(type, amount, category);
+      navigation.goBack();
+    } catch (error: any) {
+      setError(error.message || 'Error al guardar');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -49,7 +65,7 @@ export default function MovementFormScreen() {
       <CustomInput label={i18n.t('amountLabel')} value={amount} onChangeText={setAmount} placeholder="Ej: 150.50" keyboardType="numeric" error={error} />
       <CustomInput label={i18n.t('categoryLabel')} value={category} onChangeText={setCategory} placeholder="Ej: Comida..." />
       
-      <CustomButton title={i18n.t('saveBtn')} onPress={handleSave} />
+      <CustomButton title={loading ? "Cargando..." : i18n.t('saveBtn')} onPress={handleSave} />
       <CustomButton title={i18n.t('cancelBtn')} variant="secondary" onPress={() => navigation.goBack()} />
     </ScrollView>
   );
