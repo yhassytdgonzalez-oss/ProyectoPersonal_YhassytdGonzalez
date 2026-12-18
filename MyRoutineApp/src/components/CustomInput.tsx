@@ -1,12 +1,11 @@
-import { TextInput, Text, View, StyleSheet, KeyboardTypeOptions } from 'react-native';
-import { useTheme } from '../contexts/ThemeContext'; 
+import { TextInput, Text, View, StyleSheet } from 'react-native';
+import { useTheme } from '../contexts/ThemeContext';
+import { CustomInputProps } from '../utils/types/InputProps';
 
-type Props = {
-  label: string; value: string; onChangeText: (text: string) => void;
-  placeholder?: string; keyboardType?: KeyboardTypeOptions; secureTextEntry?: boolean; error?: string;
-};
-
-export default function CustomInput({ label, value, onChangeText, placeholder, keyboardType = 'default', secureTextEntry = false, error }: Props) {
+export default function CustomInput({
+  label, value, onChangeText, placeholder,
+  keyboardType = 'default', secureTextEntry = false, error
+}: CustomInputProps) {
   const { colors } = useTheme();
 
   return (
@@ -14,13 +13,17 @@ export default function CustomInput({ label, value, onChangeText, placeholder, k
       <Text style={[styles.label, { color: colors.textDark }]}>{label}</Text>
       <TextInput
         style={[
-          styles.input, 
+          styles.input,
           { backgroundColor: colors.card, borderColor: colors.border, color: colors.textDark },
           error ? { borderColor: colors.danger } : null
         ]}
-        value={value} onChangeText={onChangeText} placeholder={placeholder}
+        value={value}
+        onChangeText={onChangeText}
+        placeholder={placeholder}
         placeholderTextColor={colors.textLight}
-        keyboardType={keyboardType} secureTextEntry={secureTextEntry} autoCapitalize="none"
+        keyboardType={keyboardType}
+        secureTextEntry={secureTextEntry}
+        autoCapitalize="none"
       />
       {error ? <Text style={[styles.errorText, { color: colors.danger }]}>{error}</Text> : null}
     </View>

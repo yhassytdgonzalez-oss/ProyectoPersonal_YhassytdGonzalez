@@ -1,21 +1,21 @@
 import { TouchableOpacity, Text, StyleSheet } from 'react-native';
 import { useTheme } from '../contexts/ThemeContext';
+import { CustomButtonProps } from '../utils/types/ButtonProps';
 
-type Props = { title: string; onPress: () => void; variant?: 'primary' | 'secondary'; };
-
-export default function CustomButton({ title, onPress, variant = 'primary' }: Props) {
-  const { colors } = useTheme(); // <-- OBLIGATORIO
+export default function CustomButton({ title, onPress, variant = 'primary' }: CustomButtonProps) {
+  const { colors } = useTheme();
   const isPrimary = variant === 'primary';
 
   return (
     <TouchableOpacity
       style={[
-        styles.button, 
-        isPrimary 
-          ? { backgroundColor: colors.primary } 
+        styles.button,
+        isPrimary
+          ? { backgroundColor: colors.primary }
           : { backgroundColor: 'transparent', borderWidth: 2, borderColor: colors.primary }
       ]}
-      onPress={onPress} activeOpacity={0.8}
+      onPress={onPress}
+      activeOpacity={0.8}
     >
       <Text style={[styles.text, { color: isPrimary ? colors.white : colors.primary }]}>
         {title}
